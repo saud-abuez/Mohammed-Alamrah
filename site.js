@@ -11,9 +11,7 @@
       out.textContent = '';
       if (!terms.length) return;
       var hits = idx.filter(function (e) { return terms.every(function (t) { return e.n.indexOf(t) > -1; }); }).slice(0, 20);
-      if (!hits.length) {
-        var d = document.createElement('div'); d.className = 'empty'; d.textContent = 'لا توجد نتائج مطابقة.'; out.appendChild(d); return;
-      }
+      if (!hits.length) { var d = document.createElement('div'); d.className = 'empty'; d.textContent = 'لا توجد نتائج مطابقة.'; out.appendChild(d); return; }
       hits.forEach(function (e) {
         var a = document.createElement('a'); a.href = e.p.u;
         var lines = e.p.x.split(' | '), snip = lines.filter(function (l) { return norm(l).indexOf(terms[0]) > -1; })[0] || lines[0];
